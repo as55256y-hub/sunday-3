@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details | Skin Alive Clinic Nagpur</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .detail-hero {
+            padding: 150px 0 80px;
+            background: var(--bg-silver);
+            text-align: center;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            margin-top: -50px;
+        }
+        .detail-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+        .detail-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            height: 400px;
+        }
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .service-benefits {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--bg-light-silver);
+            border-radius: 12px;
+        }
+        .service-desc {
+            margin: 20px 0;
+        }
+        .cta-wrapper {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-text">SKIN ALIVE <span class="accent">CLINIC</span></span>
+                    <span class="sub-logo">DR. SHYAMAL BALKI</span>
+                </a>
+            </div>
+            <a href="index.html#services" class="back-btn"><i data-lucide="arrow-left"></i> Back to Services</a>
+        </div>
+    </nav>
+
+    <header class="detail-hero">
+        <div class="container">
+            <h1 id="service-title" class="section-title">Loading Service...</h1>
+            <p id="service-subtitle" class="subtitle">Detailed information about our treatment</p>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container detail-grid">
+            <div class="detail-content" data-reveal="left">
+                <div class="detail-card">
+                    <h2 class="accent">Treatment Overview</h2>
+                    <p id="service-desc" class="service-desc">Our specialists use advanced medical techniques to provide lasting results for your skin concerns.</p>
+                    
+                    <h3>Key Benefits</h3>
+                    <div id="service-benefits" class="service-benefits">
+                        <!-- Benefits will be injected -->
+                    </div>
+
+                    <div class="cta-wrapper">
+                        <a href="index.html#contact" class="btn btn-gold">Book a Consultation</a>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-sidebar" data-reveal="right">
+                <div class="detail-image">
+                    <img id="service-img" src="assets/images/hero.png" alt="Service Image">
+                </div>
+                <div class="info-card" style="margin-top: 30px;">
+                    <h4>Quick Inquiry</h4>
+                    <p>Have questions? Call us directly.</p>
+                    <a href="tel:+919226212512" class="link-btn"><i data-lucide="phone"></i> +91 92262 12512</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="text-center">&copy; 2026 Skin Alive Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            const services = {
+                'acne': {
+                    title: 'Acne & Scar Treatment',
+                    subtitle: 'Advanced protocols for clear, healthy skin',
+                    desc: 'We offer a comprehensive approach to acne management, combining medical grade peels, laser therapy, and personalized skincare routines. Our goal is not just to treat active acne but to prevent future breakouts and minimize post-acne scarring.',
+                    img: 'assets/images/acne-result.png',
+                    benefits: ['Reduces Inflammation', 'Minimizes Pores', 'Clears Scarring', 'Evens Skin Tone']
+                },
+                'hair': {
+                    title: 'Hair Loss Solutions',
+                    subtitle: 'Restore your crowning glory with proven science',
+                    desc: 'Specializing in both male and female pattern baldness, we utilize advanced PRP (Platelet-Rich Plasma) therapy and medical hair restoration techniques to stimulate follicles and promote natural hair growth.',
+                    img: 'assets/images/hair-result.png',
+                    benefits: ['Natural Regrowth', 'Thicker Hair Texture', 'Scalp Health', 'Non-Surgical']
+                },
+                'laser': {
+                    title: 'Laser Skin Treatments',
+                    subtitle: 'US-FDA approved technology for lasting results',
+                    desc: 'From permanent hair reduction to fractional skin resurfacing, our laser suite features the latest technology to ensure safety across all Indian skin types with minimal downtime.',
+                    img: 'assets/images/clinic-1.png',
+                    benefits: ['Pain-Free Hair Removal', 'Skin Tightening', 'Pigmentation Removal', 'Age Spot Treatment']
+                }
+            };
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const serviceKey = urlParams.get('service');
+            const data = services[serviceKey] || services['acne'];
+
+            document.getElementById('service-title').textContent = data.title;
+            document.getElementById('service-subtitle').textContent = data.subtitle;
+            document.getElementById('service-desc').textContent = data.desc;
+            document.getElementById('service-img').src = data.img;
+
+            const benefitsContainer = document.getElementById('service-benefits');
+            data.benefits.forEach(benefit => {
+                const item = document.createElement('div');
+                item.className = 'benefit-item';
+                item.innerHTML = `<i data-lucide="check" class="accent"></i> ${benefit}`;
+                benefitsContainer.appendChild(item);
+            });
+            
+            lucide.createIcons();
+            
+            // Reveal animations
+            setTimeout(() => {
+                document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>
